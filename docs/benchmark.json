@@ -1,0 +1,78 @@
+{
+ "machine": "darwin arm64, Node v24.21.0",
+ "wasm": "packages/domain/wasm/statevector.wasm",
+ "rows": [
+  {
+   "qubits": 8,
+   "gatesPerLayer": 15,
+   "amplitudesMiB": 0,
+   "tsMsPerLayer": 0.06,
+   "wasmMsPerLayer": 0.016,
+   "speedup": 3.81
+  },
+  {
+   "qubits": 10,
+   "gatesPerLayer": 19,
+   "amplitudesMiB": 0.02,
+   "tsMsPerLayer": 0.051,
+   "wasmMsPerLayer": 0.04,
+   "speedup": 1.26
+  },
+  {
+   "qubits": 12,
+   "gatesPerLayer": 23,
+   "amplitudesMiB": 0.06,
+   "tsMsPerLayer": 0.238,
+   "wasmMsPerLayer": 0.086,
+   "speedup": 2.78
+  },
+  {
+   "qubits": 14,
+   "gatesPerLayer": 27,
+   "amplitudesMiB": 0.25,
+   "tsMsPerLayer": 1.035,
+   "wasmMsPerLayer": 0.371,
+   "speedup": 2.79
+  },
+  {
+   "qubits": 16,
+   "gatesPerLayer": 31,
+   "amplitudesMiB": 1,
+   "tsMsPerLayer": 4.567,
+   "wasmMsPerLayer": 1.636,
+   "speedup": 2.79
+  },
+  {
+   "qubits": 18,
+   "gatesPerLayer": 35,
+   "amplitudesMiB": 4,
+   "tsMsPerLayer": 20.546,
+   "wasmMsPerLayer": 7.389,
+   "speedup": 2.78
+  },
+  {
+   "qubits": 20,
+   "gatesPerLayer": 39,
+   "amplitudesMiB": 16,
+   "tsMsPerLayer": 92.544,
+   "wasmMsPerLayer": 37.406,
+   "speedup": 2.47
+  },
+  {
+   "qubits": 22,
+   "gatesPerLayer": 43,
+   "amplitudesMiB": 64,
+   "tsMsPerLayer": 407.799,
+   "wasmMsPerLayer": 160.167,
+   "speedup": 2.55
+  },
+  {
+   "qubits": 24,
+   "gatesPerLayer": 47,
+   "amplitudesMiB": 256,
+   "tsMsPerLayer": 1778.321,
+   "wasmMsPerLayer": 671.885,
+   "speedup": 2.65
+  }
+ ]
+}

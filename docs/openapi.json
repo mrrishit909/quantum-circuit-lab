@@ -1,0 +1,2333 @@
+{
+ "openapi": "3.1.0",
+ "info": {
+  "title": "QUANTUM API",
+  "version": "1.0.0",
+  "description": "Visual quantum circuit lab API. Mutations need an Idempotency-Key header. Errors are {error:{code,message,traceId}}. Simulated backends only: the hardware backend Linden-5 is a mock."
+ },
+ "components": {
+  "securitySchemes": {
+   "bearer": {
+    "type": "http",
+    "scheme": "bearer"
+   }
+  },
+  "schemas": {}
+ },
+ "paths": {
+  "/v1/circuits": {
+   "post": {
+    "tags": [
+     "circuits"
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "required": [
+         "circuit"
+        ],
+        "properties": {
+         "name": {
+          "type": "string",
+          "maxLength": 120
+         },
+         "projectId": {
+          "type": "string"
+         },
+         "circuit": {
+          "type": "object",
+          "additionalProperties": true,
+          "required": [
+           "qubits",
+           "steps"
+          ],
+          "properties": {
+           "qubits": {
+            "type": "integer"
+           },
+           "steps": {
+            "type": "array",
+            "items": {
+             "type": "array",
+             "items": {
+              "type": "object",
+              "additionalProperties": true
+             }
+            }
+           }
+          }
+         }
+        }
+       }
+      }
+     }
+    },
+    "parameters": [
+     {
+      "schema": {
+       "type": "string",
+       "minLength": 8,
+       "maxLength": 128
+      },
+      "in": "header",
+      "name": "idempotency-key",
+      "required": true
+     }
+    ],
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "responses": {
+     "201": {
+      "description": "Default Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "required": [
+          "id",
+          "version",
+          "qubits",
+          "circuit"
+         ],
+         "properties": {
+          "id": {
+           "type": "string"
+          },
+          "projectId": {
+           "type": "string"
+          },
+          "name": {
+           "type": [
+            "null",
+            "string"
+           ]
+          },
+          "version": {
+           "type": "integer"
+          },
+          "qubits": {
+           "type": "integer"
+          },
+          "circuit": {
+           "type": "object",
+           "additionalProperties": true,
+           "required": [
+            "qubits",
+            "steps"
+           ],
+           "properties": {
+            "qubits": {
+             "type": "integer"
+            },
+            "steps": {
+             "type": "array",
+             "items": {
+              "type": "array",
+              "items": {
+               "type": "object",
+               "additionalProperties": true
+              }
+             }
+            }
+           }
+          },
+          "createdAt": {
+           "type": "string"
+          }
+         }
+        }
+       }
+      }
+     },
+     "400": {
+      "description": "Default Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "error": {
+           "type": "object",
+           "properties": {
+            "code": {
+             "type": "string"
+            },
+            "message": {
+             "type": "string"
+            },
+            "traceId": {
+             "type": "string"
+            },
+            "details": {}
+           },
+           "required": [
+            "code",
+            "message"
+           ]
+          }
+         },
+         "required": [
+          "error"
+         ]
+        }
+       }
+      }
+     },
+     "401": {
+      "description": "Default Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "error": {
+           "type": "object",
+           "properties": {
+            "code": {
+             "type": "string"
+            },
+            "message": {
+             "type": "string"
+            },
+            "traceId": {
+             "type": "string"
+            },
+            "details": {}
+           },
+           "required": [
+            "code",
+            "message"
+           ]
+          }
+         },
+         "required": [
+          "error"
+         ]
+        }
+       }
+      }
+     },
+     "403": {
+      "description": "Default Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "error": {
+           "type": "object",
+           "properties": {
+            "code": {
+             "type": "string"
+            },
+            "message": {
+             "type": "string"
+            },
+            "traceId": {
+             "type": "string"
+            },
+            "details": {}
+           },
+           "required": [
+            "code",
+            "message"
+           ]
+          }
+         },
+         "required": [
+          "error"
+         ]
+        }
+       }
+      }
+     },
+     "409": {
+      "description": "Default Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "error": {
+           "type": "object",
+           "properties": {
+            "code": {
+             "type": "string"
+            },
+            "message": {
+             "type": "string"
+            },
+            "traceId": {
+             "type": "string"
+            },
+            "details": {}
+           },
+           "required": [
+            "code",
+            "message"
+           ]
+          }
+         },
+         "required": [
+          "error"
+         ]
+        }
+       }
+      }
+     }
+    }
+   },
+   "get": {
+    "tags": [
+     "circuits"
+    ],
+    "parameters": [
+     {
+      "schema": {
+       "type": "integer",
+       "minimum": 1,
+       "maximum": 200,
+       "default": 50
+      },
+      "in": "query",
+      "name": "limit",
+      "required": false
+     },
+     {
+      "schema": {
+       "type": "string"
+      },
+      "in": "query",
+      "name": "cursor",
+      "required": false
+     }
+    ],
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Default Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "items": {
+           "type": "array",
+           "items": {
+            "type": "object",
+            "required": [
+             "id",
+             "version",
+             "qubits",
+             "circuit"
+            ],
+            "properties": {
+             "id": {
+              "type": "string"
+             },
+             "projectId": {
+              "type": "string"
+             },
+             "name": {
+              "type": [
+               "null",
+               "string"
+              ]
+             },
+             "version": {
+              "type": "integer"
+             },
+             "qubits": {
+              "type": "integer"
+             },
+             "circuit": {
+              "type": "object",
+              "additionalProperties": true,
+              "required": [
+               "qubits",
+               "steps"
+              ],
+              "properties": {
+               "qubits": {
+                "type": "integer"
+               },
+               "steps": {
+                "type": "array",
+                "items": {
+                 "type": "array",
+                 "items": {
+                  "type": "object",
+                  "additionalProperties": true
+                 }
+                }
+               }
+              }
+             },
+             "createdAt": {
+              "type": "string"
+             }
+            }
+           }
+          },
+          "nextCursor": {
+           "type": [
+            "null",
+            "string"
+           ]
+          }
+         }
+        }
+       }
+      }
+     },
+     "401": {
+      "description": "Default Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "error": {
+           "type": "object",
+           "properties": {
+            "code": {
+             "type": "string"
+            },
+            "message": {
+             "type": "string"
+            },
+            "traceId": {
+             "type": "string"
+            },
+            "details": {}
+           },
+           "required": [
+            "code",
+            "message"
+           ]
+          }
+         },
+         "required": [
+          "error"
+         ]
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/v1/circuits/{id}": {
+   "get": {
+    "tags": [
+     "circuits"
+    ],
+    "parameters": [
+     {
+      "schema": {
+       "type": "string"
+      },
+      "in": "path",
+      "name": "id",
+      "required": true
+     }
+    ],
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Default Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "required": [
+          "id",
+          "version",
+          "qubits",
+          "circuit"
+         ],
+         "properties": {
+          "id": {
+           "type": "string"
+          },
+          "projectId": {
+           "type": "string"
+          },
+          "name": {
+           "type": [
+            "null",
+            "string"
+           ]
+          },
+          "version": {
+           "type": "integer"
+          },
+          "qubits": {
+           "type": "integer"
+          },
+          "circuit": {
+           "type": "object",
+           "additionalProperties": true,
+           "required": [
+            "qubits",
+            "steps"
+           ],
+           "properties": {
+            "qubits": {
+             "type": "integer"
+            },
+            "steps": {
+             "type": "array",
+             "items": {
+              "type": "array",
+              "items": {
+               "type": "object",
+               "additionalProperties": true
+              }
+             }
+            }
+           }
+          },
+          "createdAt": {
+           "type": "string"
+          }
+         }
+        }
+       }
+      }
+     },
+     "400": {
+      "description": "Default Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "error": {
+           "type": "object",
+           "properties": {
+            "code": {
+             "type": "string"
+            },
+            "message": {
+             "type": "string"
+            },
+            "traceId": {
+             "type": "string"
+            },
+            "details": {}
+           },
+           "required": [
+            "code",
+            "message"
+           ]
+          }
+         },
+         "required": [
+          "error"
+         ]
+        }
+       }
+      }
+     },
+     "401": {
+      "description": "Default Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "error": {
+           "type": "object",
+           "properties": {
+            "code": {
+             "type": "string"
+            },
+            "message": {
+             "type": "string"
+            },
+            "traceId": {
+             "type": "string"
+            },
+            "details": {}
+           },
+           "required": [
+            "code",
+            "message"
+           ]
+          }
+         },
+         "required": [
+          "error"
+         ]
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "Default Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "error": {
+           "type": "object",
+           "properties": {
+            "code": {
+             "type": "string"
+            },
+            "message": {
+             "type": "string"
+            },
+            "traceId": {
+             "type": "string"
+            },
+            "details": {}
+           },
+           "required": [
+            "code",
+            "message"
+           ]
+          }
+         },
+         "required": [
+          "error"
+         ]
+        }
+       }
+      }
+     }
+    }
+   },
+   "put": {
+    "tags": [
+     "circuits"
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "required": [
+         "circuit"
+        ],
+        "properties": {
+         "name": {
+          "type": "string",
+          "maxLength": 120
+         },
+         "circuit": {
+          "type": "object",
+          "additionalProperties": true,
+          "required": [
+           "qubits",
+           "steps"
+          ],
+          "properties": {
+           "qubits": {
+            "type": "integer"
+           },
+           "steps": {
+            "type": "array",
+            "items": {
+             "type": "array",
+             "items": {
+              "type": "object",
+              "additionalProperties": true
+             }
+            }
+           }
+          }
+         }
+        }
+       }
+      }
+     }
+    },
+    "parameters": [
+     {
+      "schema": {
+       "type": "string"
+      },
+      "in": "path",
+      "name": "id",
+      "required": true
+     },
+     {
+      "schema": {
+       "type": "string",
+       "minLength": 8,
+       "maxLength": 128
+      },
+      "in": "header",
+      "name": "idempotency-key",
+      "required": true
+     }
+    ],
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Default Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "required": [
+          "id",
+          "version",
+          "qubits",
+          "circuit"
+         ],
+         "properties": {
+          "id": {
+           "type": "string"
+          },
+          "projectId": {
+           "type": "string"
+          },
+          "name": {
+           "type": [
+            "null",
+            "string"
+           ]
+          },
+          "version": {
+           "type": "integer"
+          },
+          "qubits": {
+           "type": "integer"
+          },
+          "circuit": {
+           "type": "object",
+           "additionalProperties": true,
+           "required": [
+            "qubits",
+            "steps"
+           ],
+           "properties": {
+            "qubits": {
+             "type": "integer"
+            },
+            "steps": {
+             "type": "array",
+             "items": {
+              "type": "array",
+              "items": {
+               "type": "object",
+               "additionalProperties": true
+              }
+             }
+            }
+           }
+          },
+          "createdAt": {
+           "type": "string"
+          }
+         }
+        }
+       }
+      }
+     },
+     "400": {
+      "description": "Default Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "error": {
+           "type": "object",
+           "properties": {
+            "code": {
+             "type": "string"
+            },
+            "message": {
+             "type": "string"
+            },
+            "traceId": {
+             "type": "string"
+            },
+            "details": {}
+           },
+           "required": [
+            "code",
+            "message"
+           ]
+          }
+         },
+         "required": [
+          "error"
+         ]
+        }
+       }
+      }
+     },
+     "401": {
+      "description": "Default Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "error": {
+           "type": "object",
+           "properties": {
+            "code": {
+             "type": "string"
+            },
+            "message": {
+             "type": "string"
+            },
+            "traceId": {
+             "type": "string"
+            },
+            "details": {}
+           },
+           "required": [
+            "code",
+            "message"
+           ]
+          }
+         },
+         "required": [
+          "error"
+         ]
+        }
+       }
+      }
+     },
+     "403": {
+      "description": "Default Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "error": {
+           "type": "object",
+           "properties": {
+            "code": {
+             "type": "string"
+            },
+            "message": {
+             "type": "string"
+            },
+            "traceId": {
+             "type": "string"
+            },
+            "details": {}
+           },
+           "required": [
+            "code",
+            "message"
+           ]
+          }
+         },
+         "required": [
+          "error"
+         ]
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "Default Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "error": {
+           "type": "object",
+           "properties": {
+            "code": {
+             "type": "string"
+            },
+            "message": {
+             "type": "string"
+            },
+            "traceId": {
+             "type": "string"
+            },
+            "details": {}
+           },
+           "required": [
+            "code",
+            "message"
+           ]
+          }
+         },
+         "required": [
+          "error"
+         ]
+        }
+       }
+      }
+     },
+     "409": {
+      "description": "Default Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "error": {
+           "type": "object",
+           "properties": {
+            "code": {
+             "type": "string"
+            },
+            "message": {
+             "type": "string"
+            },
+            "traceId": {
+             "type": "string"
+            },
+            "details": {}
+           },
+           "required": [
+            "code",
+            "message"
+           ]
+          }
+         },
+         "required": [
+          "error"
+         ]
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/v1/circuits/{id}/simulate": {
+   "post": {
+    "tags": [
+     "runs"
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "shots": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100000,
+          "default": 1000
+         },
+         "seed": {
+          "type": "integer"
+         },
+         "noise": {
+          "type": "object",
+          "properties": {
+           "depol1": {
+            "type": "number"
+           },
+           "depol2": {
+            "type": "number"
+           },
+           "damping": {
+            "type": "number"
+           },
+           "readout": {
+            "type": "number"
+           }
+          },
+          "required": [
+           "depol1",
+           "depol2",
+           "damping",
+           "readout"
+          ]
+         }
+        }
+       }
+      }
+     }
+    },
+    "parameters": [
+     {
+      "schema": {
+       "type": "string"
+      },
+      "in": "path",
+      "name": "id",
+      "required": true
+     },
+     {
+      "schema": {
+       "type": "string",
+       "minLength": 8,
+       "maxLength": 128
+      },
+      "in": "header",
+      "name": "idempotency-key",
+      "required": true
+     }
+    ],
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "responses": {
+     "201": {
+      "description": "Default Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "required": [
+          "id",
+          "status",
+          "backendType"
+         ],
+         "properties": {
+          "id": {
+           "type": "string"
+          },
+          "circuitId": {
+           "type": "string"
+          },
+          "circuitVersion": {
+           "type": "integer"
+          },
+          "status": {
+           "type": "string",
+           "enum": [
+            "queued",
+            "running",
+            "completed",
+            "failed"
+           ]
+          },
+          "backendType": {
+           "type": "string"
+          },
+          "backendName": {
+           "type": "string"
+          },
+          "shots": {
+           "type": "integer"
+          },
+          "queuePosition": {
+           "type": "integer"
+          },
+          "etaS": {
+           "type": "number"
+          },
+          "message": {
+           "type": [
+            "null",
+            "string"
+           ]
+          },
+          "attempts": {
+           "type": "integer"
+          },
+          "result": {
+           "type": [
+            "null",
+            "object"
+           ],
+           "additionalProperties": true
+          }
+         }
+        }
+       }
+      }
+     },
+     "400": {
+      "description": "Default Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "error": {
+           "type": "object",
+           "properties": {
+            "code": {
+             "type": "string"
+            },
+            "message": {
+             "type": "string"
+            },
+            "traceId": {
+             "type": "string"
+            },
+            "details": {}
+           },
+           "required": [
+            "code",
+            "message"
+           ]
+          }
+         },
+         "required": [
+          "error"
+         ]
+        }
+       }
+      }
+     },
+     "401": {
+      "description": "Default Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "error": {
+           "type": "object",
+           "properties": {
+            "code": {
+             "type": "string"
+            },
+            "message": {
+             "type": "string"
+            },
+            "traceId": {
+             "type": "string"
+            },
+            "details": {}
+           },
+           "required": [
+            "code",
+            "message"
+           ]
+          }
+         },
+         "required": [
+          "error"
+         ]
+        }
+       }
+      }
+     },
+     "403": {
+      "description": "Default Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "error": {
+           "type": "object",
+           "properties": {
+            "code": {
+             "type": "string"
+            },
+            "message": {
+             "type": "string"
+            },
+            "traceId": {
+             "type": "string"
+            },
+            "details": {}
+           },
+           "required": [
+            "code",
+            "message"
+           ]
+          }
+         },
+         "required": [
+          "error"
+         ]
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "Default Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "error": {
+           "type": "object",
+           "properties": {
+            "code": {
+             "type": "string"
+            },
+            "message": {
+             "type": "string"
+            },
+            "traceId": {
+             "type": "string"
+            },
+            "details": {}
+           },
+           "required": [
+            "code",
+            "message"
+           ]
+          }
+         },
+         "required": [
+          "error"
+         ]
+        }
+       }
+      }
+     },
+     "409": {
+      "description": "Default Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "error": {
+           "type": "object",
+           "properties": {
+            "code": {
+             "type": "string"
+            },
+            "message": {
+             "type": "string"
+            },
+            "traceId": {
+             "type": "string"
+            },
+            "details": {}
+           },
+           "required": [
+            "code",
+            "message"
+           ]
+          }
+         },
+         "required": [
+          "error"
+         ]
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/v1/runs/{id}": {
+   "get": {
+    "tags": [
+     "runs"
+    ],
+    "parameters": [
+     {
+      "schema": {
+       "type": "string"
+      },
+      "in": "path",
+      "name": "id",
+      "required": true
+     }
+    ],
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Default Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "required": [
+          "id",
+          "status",
+          "backendType"
+         ],
+         "properties": {
+          "id": {
+           "type": "string"
+          },
+          "circuitId": {
+           "type": "string"
+          },
+          "circuitVersion": {
+           "type": "integer"
+          },
+          "status": {
+           "type": "string",
+           "enum": [
+            "queued",
+            "running",
+            "completed",
+            "failed"
+           ]
+          },
+          "backendType": {
+           "type": "string"
+          },
+          "backendName": {
+           "type": "string"
+          },
+          "shots": {
+           "type": "integer"
+          },
+          "queuePosition": {
+           "type": "integer"
+          },
+          "etaS": {
+           "type": "number"
+          },
+          "message": {
+           "type": [
+            "null",
+            "string"
+           ]
+          },
+          "attempts": {
+           "type": "integer"
+          },
+          "result": {
+           "type": [
+            "null",
+            "object"
+           ],
+           "additionalProperties": true
+          }
+         }
+        }
+       }
+      }
+     },
+     "400": {
+      "description": "Default Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "error": {
+           "type": "object",
+           "properties": {
+            "code": {
+             "type": "string"
+            },
+            "message": {
+             "type": "string"
+            },
+            "traceId": {
+             "type": "string"
+            },
+            "details": {}
+           },
+           "required": [
+            "code",
+            "message"
+           ]
+          }
+         },
+         "required": [
+          "error"
+         ]
+        }
+       }
+      }
+     },
+     "401": {
+      "description": "Default Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "error": {
+           "type": "object",
+           "properties": {
+            "code": {
+             "type": "string"
+            },
+            "message": {
+             "type": "string"
+            },
+            "traceId": {
+             "type": "string"
+            },
+            "details": {}
+           },
+           "required": [
+            "code",
+            "message"
+           ]
+          }
+         },
+         "required": [
+          "error"
+         ]
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "Default Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "error": {
+           "type": "object",
+           "properties": {
+            "code": {
+             "type": "string"
+            },
+            "message": {
+             "type": "string"
+            },
+            "traceId": {
+             "type": "string"
+            },
+            "details": {}
+           },
+           "required": [
+            "code",
+            "message"
+           ]
+          }
+         },
+         "required": [
+          "error"
+         ]
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/v1/circuits/{id}/hardware": {
+   "post": {
+    "tags": [
+     "hardware"
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "shots": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 20000,
+          "default": 1000
+         },
+         "backend": {
+          "type": "string",
+          "enum": [
+           "linden-5"
+          ],
+          "default": "linden-5"
+         }
+        }
+       }
+      }
+     }
+    },
+    "parameters": [
+     {
+      "schema": {
+       "type": "string"
+      },
+      "in": "path",
+      "name": "id",
+      "required": true
+     },
+     {
+      "schema": {
+       "type": "string",
+       "minLength": 8,
+       "maxLength": 128
+      },
+      "in": "header",
+      "name": "idempotency-key",
+      "required": true
+     }
+    ],
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "responses": {
+     "202": {
+      "description": "Default Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "required": [
+          "id",
+          "status",
+          "backendType"
+         ],
+         "properties": {
+          "id": {
+           "type": "string"
+          },
+          "circuitId": {
+           "type": "string"
+          },
+          "circuitVersion": {
+           "type": "integer"
+          },
+          "status": {
+           "type": "string",
+           "enum": [
+            "queued",
+            "running",
+            "completed",
+            "failed"
+           ]
+          },
+          "backendType": {
+           "type": "string"
+          },
+          "backendName": {
+           "type": "string"
+          },
+          "shots": {
+           "type": "integer"
+          },
+          "queuePosition": {
+           "type": "integer"
+          },
+          "etaS": {
+           "type": "number"
+          },
+          "message": {
+           "type": [
+            "null",
+            "string"
+           ]
+          },
+          "attempts": {
+           "type": "integer"
+          },
+          "result": {
+           "type": [
+            "null",
+            "object"
+           ],
+           "additionalProperties": true
+          }
+         }
+        }
+       }
+      }
+     },
+     "400": {
+      "description": "Default Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "error": {
+           "type": "object",
+           "properties": {
+            "code": {
+             "type": "string"
+            },
+            "message": {
+             "type": "string"
+            },
+            "traceId": {
+             "type": "string"
+            },
+            "details": {}
+           },
+           "required": [
+            "code",
+            "message"
+           ]
+          }
+         },
+         "required": [
+          "error"
+         ]
+        }
+       }
+      }
+     },
+     "401": {
+      "description": "Default Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "error": {
+           "type": "object",
+           "properties": {
+            "code": {
+             "type": "string"
+            },
+            "message": {
+             "type": "string"
+            },
+            "traceId": {
+             "type": "string"
+            },
+            "details": {}
+           },
+           "required": [
+            "code",
+            "message"
+           ]
+          }
+         },
+         "required": [
+          "error"
+         ]
+        }
+       }
+      }
+     },
+     "403": {
+      "description": "Default Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "error": {
+           "type": "object",
+           "properties": {
+            "code": {
+             "type": "string"
+            },
+            "message": {
+             "type": "string"
+            },
+            "traceId": {
+             "type": "string"
+            },
+            "details": {}
+           },
+           "required": [
+            "code",
+            "message"
+           ]
+          }
+         },
+         "required": [
+          "error"
+         ]
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "Default Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "error": {
+           "type": "object",
+           "properties": {
+            "code": {
+             "type": "string"
+            },
+            "message": {
+             "type": "string"
+            },
+            "traceId": {
+             "type": "string"
+            },
+            "details": {}
+           },
+           "required": [
+            "code",
+            "message"
+           ]
+          }
+         },
+         "required": [
+          "error"
+         ]
+        }
+       }
+      }
+     },
+     "409": {
+      "description": "Default Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "error": {
+           "type": "object",
+           "properties": {
+            "code": {
+             "type": "string"
+            },
+            "message": {
+             "type": "string"
+            },
+            "traceId": {
+             "type": "string"
+            },
+            "details": {}
+           },
+           "required": [
+            "code",
+            "message"
+           ]
+          }
+         },
+         "required": [
+          "error"
+         ]
+        }
+       }
+      }
+     },
+     "429": {
+      "description": "Default Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "error": {
+           "type": "object",
+           "properties": {
+            "code": {
+             "type": "string"
+            },
+            "message": {
+             "type": "string"
+            },
+            "traceId": {
+             "type": "string"
+            },
+            "details": {}
+           },
+           "required": [
+            "code",
+            "message"
+           ]
+          }
+         },
+         "required": [
+          "error"
+         ]
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/v1/backends": {
+   "get": {
+    "tags": [
+     "hardware"
+    ],
+    "responses": {
+     "200": {
+      "description": "Default Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "items": {
+           "type": "array",
+           "items": {
+            "type": "object",
+            "additionalProperties": true
+           }
+          }
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/v1/admin/backends/{id}": {
+   "post": {
+    "summary": "Take a backend offline or online (the failure lab)",
+    "tags": [
+     "hardware"
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "required": [
+         "online"
+        ],
+        "properties": {
+         "online": {
+          "type": "boolean"
+         }
+        }
+       }
+      }
+     }
+    },
+    "parameters": [
+     {
+      "schema": {
+       "type": "string"
+      },
+      "in": "path",
+      "name": "id",
+      "required": true
+     }
+    ],
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Default Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": true
+        }
+       }
+      }
+     },
+     "401": {
+      "description": "Default Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "error": {
+           "type": "object",
+           "properties": {
+            "code": {
+             "type": "string"
+            },
+            "message": {
+             "type": "string"
+            },
+            "traceId": {
+             "type": "string"
+            },
+            "details": {}
+           },
+           "required": [
+            "code",
+            "message"
+           ]
+          }
+         },
+         "required": [
+          "error"
+         ]
+        }
+       }
+      }
+     },
+     "403": {
+      "description": "Default Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "error": {
+           "type": "object",
+           "properties": {
+            "code": {
+             "type": "string"
+            },
+            "message": {
+             "type": "string"
+            },
+            "traceId": {
+             "type": "string"
+            },
+            "details": {}
+           },
+           "required": [
+            "code",
+            "message"
+           ]
+          }
+         },
+         "required": [
+          "error"
+         ]
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "Default Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "error": {
+           "type": "object",
+           "properties": {
+            "code": {
+             "type": "string"
+            },
+            "message": {
+             "type": "string"
+            },
+            "traceId": {
+             "type": "string"
+            },
+            "details": {}
+           },
+           "required": [
+            "code",
+            "message"
+           ]
+          }
+         },
+         "required": [
+          "error"
+         ]
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/v1/algorithms": {
+   "get": {
+    "tags": [
+     "library"
+    ],
+    "responses": {
+     "200": {
+      "description": "Default Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "items": {
+           "type": "array",
+           "items": {
+            "type": "object",
+            "additionalProperties": true
+           }
+          }
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/v1/circuits/{id}/share": {
+   "post": {
+    "tags": [
+     "circuits"
+    ],
+    "parameters": [
+     {
+      "schema": {
+       "type": "string"
+      },
+      "in": "path",
+      "name": "id",
+      "required": true
+     },
+     {
+      "schema": {
+       "type": "string",
+       "minLength": 8,
+       "maxLength": 128
+      },
+      "in": "header",
+      "name": "idempotency-key",
+      "required": true
+     }
+    ],
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "responses": {
+     "201": {
+      "description": "Default Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "token": {
+           "type": "string"
+          },
+          "url": {
+           "type": "string"
+          }
+         }
+        }
+       }
+      }
+     },
+     "401": {
+      "description": "Default Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "error": {
+           "type": "object",
+           "properties": {
+            "code": {
+             "type": "string"
+            },
+            "message": {
+             "type": "string"
+            },
+            "traceId": {
+             "type": "string"
+            },
+            "details": {}
+           },
+           "required": [
+            "code",
+            "message"
+           ]
+          }
+         },
+         "required": [
+          "error"
+         ]
+        }
+       }
+      }
+     },
+     "403": {
+      "description": "Default Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "error": {
+           "type": "object",
+           "properties": {
+            "code": {
+             "type": "string"
+            },
+            "message": {
+             "type": "string"
+            },
+            "traceId": {
+             "type": "string"
+            },
+            "details": {}
+           },
+           "required": [
+            "code",
+            "message"
+           ]
+          }
+         },
+         "required": [
+          "error"
+         ]
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "Default Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "error": {
+           "type": "object",
+           "properties": {
+            "code": {
+             "type": "string"
+            },
+            "message": {
+             "type": "string"
+            },
+            "traceId": {
+             "type": "string"
+            },
+            "details": {}
+           },
+           "required": [
+            "code",
+            "message"
+           ]
+          }
+         },
+         "required": [
+          "error"
+         ]
+        }
+       }
+      }
+     },
+     "409": {
+      "description": "Default Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "error": {
+           "type": "object",
+           "properties": {
+            "code": {
+             "type": "string"
+            },
+            "message": {
+             "type": "string"
+            },
+            "traceId": {
+             "type": "string"
+            },
+            "details": {}
+           },
+           "required": [
+            "code",
+            "message"
+           ]
+          }
+         },
+         "required": [
+          "error"
+         ]
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/v1/shared/{token}": {
+   "get": {
+    "summary": "A shared circuit, read-only, no token needed",
+    "tags": [
+     "circuits"
+    ],
+    "parameters": [
+     {
+      "schema": {
+       "type": "string"
+      },
+      "in": "path",
+      "name": "token",
+      "required": true
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Default Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "version": {
+           "type": "integer"
+          },
+          "circuit": {
+           "type": "object",
+           "additionalProperties": true,
+           "required": [
+            "qubits",
+            "steps"
+           ],
+           "properties": {
+            "qubits": {
+             "type": "integer"
+            },
+            "steps": {
+             "type": "array",
+             "items": {
+              "type": "array",
+              "items": {
+               "type": "object",
+               "additionalProperties": true
+              }
+             }
+            }
+           }
+          },
+          "name": {
+           "type": [
+            "null",
+            "string"
+           ]
+          }
+         }
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "Default Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "error": {
+           "type": "object",
+           "properties": {
+            "code": {
+             "type": "string"
+            },
+            "message": {
+             "type": "string"
+            },
+            "traceId": {
+             "type": "string"
+            },
+            "details": {}
+           },
+           "required": [
+            "code",
+            "message"
+           ]
+          }
+         },
+         "required": [
+          "error"
+         ]
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/v1/audit": {
+   "get": {
+    "tags": [
+     "admin"
+    ],
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Default Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "items": {
+           "type": "array",
+           "items": {
+            "type": "object",
+            "additionalProperties": true
+           }
+          },
+          "chainValid": {
+           "type": "boolean"
+          }
+         }
+        }
+       }
+      }
+     },
+     "401": {
+      "description": "Default Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "error": {
+           "type": "object",
+           "properties": {
+            "code": {
+             "type": "string"
+            },
+            "message": {
+             "type": "string"
+            },
+            "traceId": {
+             "type": "string"
+            },
+            "details": {}
+           },
+           "required": [
+            "code",
+            "message"
+           ]
+          }
+         },
+         "required": [
+          "error"
+         ]
+        }
+       }
+      }
+     }
+    }
+   }
+  }
+ },
+ "servers": [
+  {
+   "url": "http://localhost:8510"
+  }
+ ]
+}

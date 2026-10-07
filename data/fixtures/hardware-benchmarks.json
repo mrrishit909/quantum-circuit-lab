@@ -1,0 +1,84 @@
+{
+ "backend": {
+  "id": "linden-5",
+  "name": "Linden-5 (mock, simulated)",
+  "qubits": 5,
+  "coupling": [
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    2,
+    3
+   ],
+   [
+    3,
+    4
+   ]
+  ],
+  "noise": {
+   "depol1": 0.001,
+   "depol2": 0.012,
+   "damping": 0.002,
+   "readout": 0.02
+  },
+  "simulated": true,
+  "queueSecondsPerJob": 2
+ },
+ "templates": [
+  {
+   "id": "bell",
+   "swaps": 0,
+   "twoQubitGates": 1,
+   "depth": 2,
+   "tvdFromIdeal": 0.055605
+  },
+  {
+   "id": "ghz",
+   "swaps": 0,
+   "twoQubitGates": 2,
+   "depth": 3,
+   "tvdFromIdeal": 0.092254
+  },
+  {
+   "id": "teleport",
+   "swaps": 1,
+   "twoQubitGates": 5,
+   "depth": 6,
+   "tvdFromIdeal": 0.019202
+  },
+  {
+   "id": "deutsch-jozsa",
+   "swaps": 1,
+   "twoQubitGates": 3,
+   "depth": 6,
+   "tvdFromIdeal": 0.092663
+  },
+  {
+   "id": "grover2",
+   "swaps": 0,
+   "twoQubitGates": 2,
+   "depth": 7,
+   "tvdFromIdeal": 0.09529
+  },
+  {
+   "id": "grover3",
+   "swaps": 10,
+   "twoQubitGates": 34,
+   "depth": 64,
+   "tvdFromIdeal": 0.545887
+  },
+  {
+   "id": "qft3",
+   "swaps": 1,
+   "twoQubitGates": 8,
+   "depth": 17,
+   "tvdFromIdeal": 0.011752
+  }
+ ]
+}

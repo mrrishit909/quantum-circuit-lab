@@ -1,0 +1,51 @@
+{
+ "note": "headless Chrome with SwiftShader (software GL): FPS is a floor; kernel timings are CPU and not affected",
+ "rows": [
+  [
+   "12",
+   "0.90 ms",
+   "0.50 ms"
+  ],
+  [
+   "14",
+   "1.90 ms",
+   "1.00 ms"
+  ],
+  [
+   "16",
+   "8.30 ms",
+   "2.40 ms"
+  ],
+  [
+   "18",
+   "22 ms",
+   "10 ms"
+  ],
+  [
+   "20",
+   "100 ms",
+   "53 ms"
+  ]
+ ],
+ "telemetry": {
+  "fps": 19,
+  "frameP95Ms": 103.6,
+  "droppedFrames": 52,
+  "longTasks": 3,
+  "lcpMs": 80,
+  "inpMs": 240,
+  "cls": 0.279,
+  "contextLost": 0,
+  "sceneLoadMs": 909,
+  "shaderCompileMs": 5,
+  "render": {
+   "calls": 71,
+   "triangles": 6576,
+   "points": 672,
+   "geometries": 69,
+   "textures": 0,
+   "programs": 5
+  },
+  "objects": 3
+ }
+}

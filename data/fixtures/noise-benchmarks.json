@@ -1,0 +1,397 @@
+{
+ "levels": [
+  0,
+  0.005,
+  0.01,
+  0.02,
+  0.05
+ ],
+ "scheme": "depol1 = p, depol2 = 3p, damping = p, readout = p",
+ "templates": [
+  {
+   "id": "bell",
+   "ladder": [
+    {
+     "level": 0,
+     "noise": {
+      "depol1": 0,
+      "depol2": 0,
+      "damping": 0,
+      "readout": 0
+     },
+     "tvdFromIdeal": 0
+    },
+    {
+     "level": 0.005,
+     "noise": {
+      "depol1": 0.005,
+      "depol2": 0.015,
+      "damping": 0.005,
+      "readout": 0.005
+     },
+     "tvdFromIdeal": 0.034015
+    },
+    {
+     "level": 0.01,
+     "noise": {
+      "depol1": 0.01,
+      "depol2": 0.03,
+      "damping": 0.01,
+      "readout": 0.01
+     },
+     "tvdFromIdeal": 0.066115
+    },
+    {
+     "level": 0.02,
+     "noise": {
+      "depol1": 0.02,
+      "depol2": 0.06,
+      "damping": 0.02,
+      "readout": 0.02
+     },
+     "tvdFromIdeal": 0.124907
+    },
+    {
+     "level": 0.05,
+     "noise": {
+      "depol1": 0.05,
+      "depol2": 0.15000000000000002,
+      "damping": 0.05,
+      "readout": 0.05
+     },
+     "tvdFromIdeal": 0.26352
+    }
+   ]
+  },
+  {
+   "id": "ghz",
+   "ladder": [
+    {
+     "level": 0,
+     "noise": {
+      "depol1": 0,
+      "depol2": 0,
+      "damping": 0,
+      "readout": 0
+     },
+     "tvdFromIdeal": 0
+    },
+    {
+     "level": 0.005,
+     "noise": {
+      "depol1": 0.005,
+      "depol2": 0.015,
+      "damping": 0.005,
+      "readout": 0.005
+     },
+     "tvdFromIdeal": 0.064825
+    },
+    {
+     "level": 0.01,
+     "noise": {
+      "depol1": 0.01,
+      "depol2": 0.03,
+      "damping": 0.01,
+      "readout": 0.01
+     },
+     "tvdFromIdeal": 0.124544
+    },
+    {
+     "level": 0.02,
+     "noise": {
+      "depol1": 0.02,
+      "depol2": 0.06,
+      "damping": 0.02,
+      "readout": 0.02
+     },
+     "tvdFromIdeal": 0.23004
+    },
+    {
+     "level": 0.05,
+     "noise": {
+      "depol1": 0.05,
+      "depol2": 0.15000000000000002,
+      "damping": 0.05,
+      "readout": 0.05
+     },
+     "tvdFromIdeal": 0.456378
+    }
+   ]
+  },
+  {
+   "id": "teleport",
+   "ladder": [
+    {
+     "level": 0,
+     "noise": {
+      "depol1": 0,
+      "depol2": 0,
+      "damping": 0,
+      "readout": 0
+     },
+     "tvdFromIdeal": 0
+    },
+    {
+     "level": 0.005,
+     "noise": {
+      "depol1": 0.005,
+      "depol2": 0.015,
+      "damping": 0.005,
+      "readout": 0.005
+     },
+     "tvdFromIdeal": 0.022024
+    },
+    {
+     "level": 0.01,
+     "noise": {
+      "depol1": 0.01,
+      "depol2": 0.03,
+      "damping": 0.01,
+      "readout": 0.01
+     },
+     "tvdFromIdeal": 0.041129
+    },
+    {
+     "level": 0.02,
+     "noise": {
+      "depol1": 0.02,
+      "depol2": 0.06,
+      "damping": 0.02,
+      "readout": 0.02
+     },
+     "tvdFromIdeal": 0.071914
+    },
+    {
+     "level": 0.05,
+     "noise": {
+      "depol1": 0.05,
+      "depol2": 0.15000000000000002,
+      "damping": 0.05,
+      "readout": 0.05
+     },
+     "tvdFromIdeal": 0.123343
+    }
+   ]
+  },
+  {
+   "id": "deutsch-jozsa",
+   "ladder": [
+    {
+     "level": 0,
+     "noise": {
+      "depol1": 0,
+      "depol2": 0,
+      "damping": 0,
+      "readout": 0
+     },
+     "tvdFromIdeal": 0
+    },
+    {
+     "level": 0.005,
+     "noise": {
+      "depol1": 0.005,
+      "depol2": 0.015,
+      "damping": 0.005,
+      "readout": 0.005
+     },
+     "tvdFromIdeal": 0.080896
+    },
+    {
+     "level": 0.01,
+     "noise": {
+      "depol1": 0.01,
+      "depol2": 0.03,
+      "damping": 0.01,
+      "readout": 0.01
+     },
+     "tvdFromIdeal": 0.154081
+    },
+    {
+     "level": 0.02,
+     "noise": {
+      "depol1": 0.02,
+      "depol2": 0.06,
+      "damping": 0.02,
+      "readout": 0.02
+     },
+     "tvdFromIdeal": 0.280041
+    },
+    {
+     "level": 0.05,
+     "noise": {
+      "depol1": 0.05,
+      "depol2": 0.15000000000000002,
+      "damping": 0.05,
+      "readout": 0.05
+     },
+     "tvdFromIdeal": 0.534228
+    }
+   ]
+  },
+  {
+   "id": "grover2",
+   "ladder": [
+    {
+     "level": 0,
+     "noise": {
+      "depol1": 0,
+      "depol2": 0,
+      "damping": 0,
+      "readout": 0
+     },
+     "tvdFromIdeal": 0
+    },
+    {
+     "level": 0.005,
+     "noise": {
+      "depol1": 0.005,
+      "depol2": 0.015,
+      "damping": 0.005,
+      "readout": 0.005
+     },
+     "tvdFromIdeal": 0.122262
+    },
+    {
+     "level": 0.01,
+     "noise": {
+      "depol1": 0.01,
+      "depol2": 0.03,
+      "damping": 0.01,
+      "readout": 0.01
+     },
+     "tvdFromIdeal": 0.226076
+    },
+    {
+     "level": 0.02,
+     "noise": {
+      "depol1": 0.02,
+      "depol2": 0.06,
+      "damping": 0.02,
+      "readout": 0.02
+     },
+     "tvdFromIdeal": 0.388848
+    },
+    {
+     "level": 0.05,
+     "noise": {
+      "depol1": 0.05,
+      "depol2": 0.15000000000000002,
+      "damping": 0.05,
+      "readout": 0.05
+     },
+     "tvdFromIdeal": 0.649391
+    }
+   ]
+  },
+  {
+   "id": "grover3",
+   "ladder": [
+    {
+     "level": 0,
+     "noise": {
+      "depol1": 0,
+      "depol2": 0,
+      "damping": 0,
+      "readout": 0
+     },
+     "tvdFromIdeal": 0
+    },
+    {
+     "level": 0.005,
+     "noise": {
+      "depol1": 0.005,
+      "depol2": 0.015,
+      "damping": 0.005,
+      "readout": 0.005
+     },
+     "tvdFromIdeal": 0.344854
+    },
+    {
+     "level": 0.01,
+     "noise": {
+      "depol1": 0.01,
+      "depol2": 0.03,
+      "damping": 0.01,
+      "readout": 0.01
+     },
+     "tvdFromIdeal": 0.54395
+    },
+    {
+     "level": 0.02,
+     "noise": {
+      "depol1": 0.02,
+      "depol2": 0.06,
+      "damping": 0.02,
+      "readout": 0.02
+     },
+     "tvdFromIdeal": 0.730352
+    },
+    {
+     "level": 0.05,
+     "noise": {
+      "depol1": 0.05,
+      "depol2": 0.15000000000000002,
+      "damping": 0.05,
+      "readout": 0.05
+     },
+     "tvdFromIdeal": 0.83759
+    }
+   ]
+  },
+  {
+   "id": "qft3",
+   "ladder": [
+    {
+     "level": 0,
+     "noise": {
+      "depol1": 0,
+      "depol2": 0,
+      "damping": 0,
+      "readout": 0
+     },
+     "tvdFromIdeal": 0
+    },
+    {
+     "level": 0.005,
+     "noise": {
+      "depol1": 0.005,
+      "depol2": 0.015,
+      "damping": 0.005,
+      "readout": 0.005
+     },
+     "tvdFromIdeal": 0.033729
+    },
+    {
+     "level": 0.01,
+     "noise": {
+      "depol1": 0.01,
+      "depol2": 0.03,
+      "damping": 0.01,
+      "readout": 0.01
+     },
+     "tvdFromIdeal": 0.061119
+    },
+    {
+     "level": 0.02,
+     "noise": {
+      "depol1": 0.02,
+      "depol2": 0.06,
+      "damping": 0.02,
+      "readout": 0.02
+     },
+     "tvdFromIdeal": 0.102242
+    },
+    {
+     "level": 0.05,
+     "noise": {
+      "depol1": 0.05,
+      "depol2": 0.15000000000000002,
+      "damping": 0.05,
+      "readout": 0.05
+     },
+     "tvdFromIdeal": 0.168203
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,14 @@
+[package]
+name = "statevector"
+version = "0.1.0"
+edition = "2021"
+description = "State-vector kernels (single-qubit gate under a control mask, two-level SWAP-family gate) for the QUANTUM lab's Web Worker"
+
+[lib]
+crate-type = ["cdylib"]
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+panic = "abort"

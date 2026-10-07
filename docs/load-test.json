@@ -1,0 +1,21 @@
+{
+ "base": "http://127.0.0.1:8510",
+ "clients": 32,
+ "seconds": 10,
+ "rps": 1195,
+ "simulate": {
+  "n": 7966,
+  "p50": 34,
+  "p95": 54.6,
+  "p99": 83.9
+ },
+ "read": {
+  "n": 3979,
+  "p50": 5.5,
+  "p95": 9.8,
+  "p99": 19.7
+ },
+ "errors": 0,
+ "when": "2026-10-06, MacBook Pro (Apple silicon), API as one Node 24 process, Postgres 16 in Docker, client on the same machine; other projects were building on the same laptop",
+ "mix": "2/3 simulate (Bell or Grover-3, 1,000 shots, a quarter of them with exact noise) + 1/3 GET /v1/algorithms"
+}
