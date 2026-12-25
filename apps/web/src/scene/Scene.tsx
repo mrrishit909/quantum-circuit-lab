@@ -83,9 +83,11 @@ function Spheres() {
       const z = out[n - 1 - q] === "1" ? -1 : 1;
       return [b[0] * (1 - cf), b[1] * (1 - cf), b[2] * (1 - cf) + z * cf] as [number, number, number];
     });
-    // pairwise negativity: recomputed when the position moves (it costs 2^n x 16 per pair)
+    // pairwise negativity: recomputed when the position moves (it costs 2^n x 16 per pair), and once more when it lands on a step,
+    // so the field at rest is the step's own state and not a value from the last few thousandths of the tween
     const now = performance.now();
-    if ((Math.abs(view.pos - negAt) > 0.004 || n !== negN || out) && now - lastNeg > 30) {
+    const landed = Number.isInteger(view.pos) && view.pos !== negAt;
+    if ((Math.abs(view.pos - negAt) > 0.004 || landed || n !== negN || out) && now - lastNeg > 30) {
       view.neg = [];
       if (!out) for (let a = 0; a < n; a++) for (let b = a + 1; b < n; b++) view.neg.push({ a, b, v: n <= MAXQ ? negativity(st, a, b) : 0 });
       negAt = view.pos; negN = n; lastNeg = now;

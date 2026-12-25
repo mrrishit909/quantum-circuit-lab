@@ -31,12 +31,12 @@ test("one qubit -> two qubits, H then CNOT -> Bloch + entanglement -> 1,000 shot
   await expect.poll(async () => (await drawn(page)).pos).toBe(1);
   let d = await drawn(page);
   expect(d.bloch[0][0]).toBeCloseTo(1, 2); // |+>: on the equator, x = 1
-  expect(d.neg[0].v).toBeCloseTo(0, 3);
+  await expect.poll(async () => (await drawn(page)).neg[0]?.v).toBeCloseTo(0, 3); // the field is recomputed a frame or two after the arrow lands
   await page.getByRole("button", { name: "Step forward" }).click();
   await expect.poll(async () => (await drawn(page)).pos).toBe(2);
   d = await drawn(page);
   expect(Math.hypot(...d.bloch[0])).toBeLessThan(0.01); // maximally entangled: the arrow sits at the centre
-  expect(d.neg[0].v).toBeCloseTo(0.5, 3);
+  await expect.poll(async () => (await drawn(page)).neg[0]?.v).toBeCloseTo(0.5, 3);
   await expect(page.getByText(/Entangled pairs: q0–q1 0.50/)).toBeVisible();
 
   // 4. 1,000 shots: only 00 and 11
