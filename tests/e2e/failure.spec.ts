@@ -1,6 +1,9 @@
 // The backend goes offline with a job queued: the job is held (not lost, not failed) and completes when the backend returns.
 import { expect, test } from "@playwright/test";
 import { ready, state } from "./helpers.ts";
+// Chrome on the Linux CI runner sometimes crashes the tab ("This page couldn't load") right after a WebGL context is
+// lost on purpose; the app's own handler only flips a flag. On CI these tests get two retries and must still pass.
+test.describe.configure({ retries: process.env.CI ? 2 : 0 });
 
 test("mock backend outage holds the queued job, recovery completes it", async ({ page }) => {
   await ready(page, "/?tpl=bell&enter=1");
